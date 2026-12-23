@@ -46,7 +46,7 @@ The backups are saved on the agent. I have not forced a provider outage to test 
 ## Limits I know about
 
 - Each pass is that scenario’s latest run. The final prompt has not been run on all 19 in one go.
-- A browser call cannot connect a transfer because it has no phone leg. The agent calls the right tool, then says it could not connect.
+- A browser call cannot connect a transfer because it has no phone leg. The agent calls the right tool, then says a test line cannot ring a real person.
 - The test caller has a clean synthetic voice. Heavy roadside noise is not proven.
 - The class API has no message endpoint, so there is no Telegram action. It also stores nothing.
 - At 10,000 calls a day I would move to India-hosted models, add a duplicate check on filing, and buy committed capacity.

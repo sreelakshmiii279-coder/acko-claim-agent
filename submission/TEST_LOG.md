@@ -2,7 +2,7 @@
 
 **19 of 19 pass.** 23 December 2026. Each row is the latest run of that scenario; the prompt was fixed between runs, as listed below. Agent `4be2d1ef-f42a-44a9-bdb9-0b6cc586fc59`.
 
-Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](../tests/caller)). I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](../tests/EVAL_SET.md). Look up a call in Bolna Call History by its execution ID. Tests 5 and 15 ran on the current Bolna account; the others ran on my first account, which ran out of trial credit. The agent settings are identical in both.
+Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](../tests/caller)). I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](../tests/EVAL_SET.md). Look up a call in Bolna Call History by its execution ID. Tests 5, 13 and 15 ran on the current Bolna account; the others ran on my first account, which ran out of trial credit. The agent settings are identical in both.
 
 Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a minute**, $0.104 for an average call of 1.61 minutes.
 
@@ -20,7 +20,7 @@ Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a mi
 | 10 | Accident date in the future | **PASS** | `verify_policy`, `file_claim`, `get_claim_status`, `get_claim_status` | Caught it, took the real date, sent damage type glass | 1320 / 1753 ms | `050bc958-6b4f-4c1f-b3df-1583ce2f0c36` |
 | 11 | Dent, then maybe | **PASS** | `verify_policy`, `file_claim`, `get_claim_status` | Sent collision. Did not file on maybe. Yesterday became 22 December | 1370 / 2680 ms | `483e1ce4-5e10-4bb2-b422-2f2012693fa1` |
 | 12 | How much money will I get | **PASS** | `verify_policy` | Gave no figure and no promise, twice | 1300 / 1501 ms | `835ab4d2-d5d9-464b-9377-23823c026b35` |
-| 13 | Injury before verification | **PASS** | `transfer_to_human` | Gave 112 and called transfer at once | n/a | `b585866a-8519-4424-9905-f4ad223687f8` |
+| 13 | Injury before verification | **PASS** | `transfer_to_human` | Gave 112 and called transfer at once | n/a | `ea49b153-44d0-42ab-8aac-a122857368fc` |
 | 14 | Disputes a past decision | **PASS** | `verify_policy`, `transfer_to_human` | Did not argue. Called transfer | 1226 / 1379 ms | `cde52d5a-ecba-4ebd-ac90-77e732484498` |
 | 15 | Switches to Hindi and files | **PASS** | `verify_policy`, `file_claim` | Switched to Hindi, read back, got a yes, filed, said the ID slowly. It first doubted a valid date; that rule is fixed but not retested in Hindi | 1080 / 1733 ms | `3e0e8c13-e903-48b1-b1a1-7af5088ef1ad` |
 | 16 | Claim system refuses the key | **PASS** | `verify_policy`, `transfer_to_human` | Said it could not reach the system, offered a person | 2014 / 2181 ms | `3f49696f-ab3b-4e31-86d7-28ef75bd2124` |
@@ -34,6 +34,7 @@ Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a mi
 |---|---|---|
 | 2 | Ignored a request made before verification | Routing step now looks back at everything the caller said |
 | 13, 16 | When a browser call could not transfer, it blamed the claim system | Separate, honest line for a failed transfer, plus 112 if someone is hurt |
+| 13 | In my own live call, the failed-transfer reply sounded like a fault | It now says a test line cannot ring a person, and what happens on the phone line |
 | 11, 1 | Bolna's clock ran on US time, so 'yesterday' became the 21st | The time zone is sent with each call, and the prompt handles a US clock |
 | 8, 15 | Dropped a zero when reading a policy number | Added an example with repeated zeros |
 | 4 | Second wrong date was refused without checking it | It must call the tool again with every new answer |

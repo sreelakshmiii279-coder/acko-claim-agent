@@ -109,6 +109,11 @@
    "fix": "Separate, honest line for a failed transfer, plus 112 if someone is hurt"
   },
   {
+   "test": "13",
+   "bug": "In my own live call, the failed-transfer reply sounded like a fault",
+   "fix": "It now says a test line cannot ring a person, and what happens on the phone line"
+  },
+  {
    "test": "11, 1",
    "bug": "Bolna's clock ran on US time, so 'yesterday' became the 21st",
    "fix": "The time zone is sent with each call, and the prompt handles a US clock"

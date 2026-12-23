@@ -51,7 +51,7 @@ No secret is in this repo. The `pk_` key on the call page is a public web-call k
 
 ## Known limits
 
-- A browser call has no phone leg, so Bolna cannot connect the transfer there. The agent calls the right tool, then says honestly that it could not connect.
+- A browser call has no phone leg, so Bolna cannot connect the transfer there. The agent calls the right tool, then says that a test line cannot ring a real person.
 - The class API stores nothing: a filed claim cannot be looked up afterwards.
 - The main assessment brief mentions a Telegram action through a sandbox notify endpoint. The Acko pack documents three endpoints and none of them sends messages, so I did not invent one.
 - The automated caller uses clean synthetic speech. It does not prove behaviour in heavy roadside noise.

@@ -18,7 +18,7 @@ main{max-width:900px;margin:0 auto;padding:48px 24px 72px}h1{font-size:clamp(34p
 <tr><td>Suresh</td><td>POL-100101</td><td>22 May 1980</td><td>I want to file a new claim. A bike hit my rear bumper yesterday.</td></tr>
 <tr><td>Kavita</td><td>POL-100102</td><td>3 September 1987</td><td>Where is my claim?</td></tr>
 <tr><td>Mohan</td><td>POL-100105</td><td>3 March 1969</td><td>I want to file a claim. (This policy has lapsed.)</td></tr></table></div>
-<p>You can also say that someone is hurt, dispute a past claim, or ask how much money you will get. In a browser call Asha cannot connect a real colleague; that needs a phone line.</p>
+<p>You can also say that someone is hurt, dispute a past claim, or ask how much money you will get. Asha will then ask for a transfer to a person. A browser call cannot ring a phone, so she tells you that. On a phone line the same step is set up to dial a colleague.</p>
 <h2>Listen to a call</h2><audio controls preload="none" src="demo-60s.mp3"></audio><p>A real call to this agent, trimmed to about a minute. The caller’s voice is synthetic. <a href="full-call.mp3">Hear the whole call</a>.</p>
 <h2>More</h2><p><a href="deck.html">Pitch deck</a> · <a href="deck.pdf">Deck as PDF</a> · <a href="one-pager.html">One-page note</a> · <a href="https://github.com/sreelakshmiii279-coder/acko-claim-agent">Code, prompt, tools and test log</a></p>
 <p class="fine">Student case study for Mesa School. Mock API and mock data; do not share real customer details. Not affiliated with or endorsed by Acko. Calls are recorded for grading.</p>
@@ -35,6 +35,6 @@ const idle=()=>{live=false;btn.disabled=false;btn.className="";btn.textContent="
 call.on("call-start",()=>{live=true;btn.disabled=false;btn.className="live";btn.textContent="End the call";say("Connected. Asha is speaking.")});
 call.on("call-end",()=>{idle();say("Call ended. You can start another one.")});
 call.on("error",e=>{idle();say(errs[e.code]||"The call could not start. The demo line may be out of call credit. You can listen to a real call below.");console.warn(e.code,e.message)});
-call.on("transcript",()=>{log.replaceChildren(...call.getTranscript().map(l=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=l.role==="user"?"You: ":"Asha: ";li.append(b,l.text||"");return li}));log.scrollTop=log.scrollHeight});
+call.on("transcript",()=>{log.replaceChildren(...call.getTranscript().map(l=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=l.role==="user"?"You: ":"Asha: ";li.append(b,l.text||"");return li}));log.scrollTop=log.scrollHeight;if(live&&/test line|(live|phone) (claim )?line|टेस्ट लाइन/i.test(log.textContent))say("Asha asked for a transfer to a person. A browser call cannot ring a phone, so it stops here.")});
 btn.onclick=()=>{if(live){call.stop();return}btn.disabled=true;btn.textContent="Connecting";say("Connecting you to Asha.");log.replaceChildren();call.start().catch(()=>{})};}
 </script></body></html>
