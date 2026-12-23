@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call Asha, the motor claim voice agent</title>
+<meta name="description" content="Student case study: a voice agent that verifies a policy, registers a motor claim or reads its status, in English or Hindi.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.55 Manrope,"Segoe UI",sans-serif;color:#16213A;background:#FBFBF8}
+main{max-width:900px;margin:0 auto;padding:48px 24px 72px}h1{font-size:clamp(34px,6vw,54px);line-height:1.1;letter-spacing:-1px;margin:0 0 16px;max-width:15ch}h2{font-size:25px;margin:48px 0 12px}p{max-width:62ch;margin:0 0 14px}
+.call{background:#16213A;color:#F4F5F0;border-radius:14px;padding:28px;margin:30px 0}button{font:800 20px Manrope,sans-serif;border:0;border-radius:10px;padding:18px 30px;background:#FF7A4D;color:#16213A;cursor:pointer;min-width:210px}button.live{background:#F4F5F0}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #0B5E74;outline-offset:3px}
+#status{margin:14px 0 0;min-height:1.5em;color:#D7DDE8}#log{list-style:none;padding:0;margin:14px 0 0;max-height:320px;overflow:auto}#log li{padding:7px 0;border-top:1px solid #34415C}#log b{color:#FFB08F}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #CFD5DF;vertical-align:top}th{font-size:15px;color:#51607A}a{color:#0B5E74}.fine{font-size:15px;color:#51607A;margin-top:40px}audio{width:100%;max-width:520px}
+</style></head><body><main>
+<h1>Had an accident? Talk to Asha.</h1>
+<p>Asha is an AI voice agent for a motor claim line. She checks your policy, registers a new claim or tells you where a claim stands. Speak English or Hindi, and switch whenever you like.</p>
+<section class="call" aria-label="Call the agent"><button id="btn">Start the call</button><p id="status" role="status">Allow the microphone when your browser asks. Headphones work best.</p><ul id="log" aria-live="polite"></ul></section>
+<h2>Who you can be on the call</h2>
+<div class="scroll"><table><tr><th>Caller</th><th>Policy number</th><th>Date of birth</th><th>Try saying</th></tr>
+<tr><td>Suresh</td><td>POL-100101</td><td>22 May 1980</td><td>I want to file a new claim. A bike hit my rear bumper yesterday.</td></tr>
+<tr><td>Kavita</td><td>POL-100102</td><td>3 September 1987</td><td>Where is my claim?</td></tr>
+<tr><td>Mohan</td><td>POL-100105</td><td>3 March 1969</td><td>I want to file a claim. (This policy has lapsed.)</td></tr></table></div>
+<p>You can also say that someone is hurt, dispute a past claim, or ask how much money you will get. In a browser call Asha cannot connect a real colleague; that needs a phone line.</p>
+<h2>Listen to a call</h2><audio controls preload="none" src="demo-60s.mp3"></audio><p>A real call to this agent, trimmed to about a minute. The caller’s voice is synthetic.</p>
+<h2>More</h2><p><a href="deck.html">Pitch deck</a> · <a href="deck.pdf">Deck as PDF</a> · <a href="one-pager.html">One-page note</a> · <a href="https://github.com/sreelakshmiii279-coder/acko-claim-agent">Code, prompt, tools and test log</a></p>
+<p class="fine">Student case study for Mesa School. Mock API and mock data; do not share real customer details. Not affiliated with or endorsed by Acko. Calls are recorded for grading.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+// The pk_ key is a public web-call key: it only starts calls from this page's domain, within daily limits.
+const btn=document.getElementById("btn"),st=document.getElementById("status"),log=document.getElementById("log");
+const say=t=>st.textContent=t; let live=false;
+const errs={microphone_denied:"The microphone is blocked. Allow it in your browser's site settings, then start again.",at_capacity:"All lines are busy. Please try again in a minute.",connect_failed:"The call could not connect. Check your network and try again."};
+if(!window.BolnaWebCall){btn.disabled=true;say("The call software did not load. Refresh the page to try again.");}
+else{const call=new BolnaWebCall({publicKey:"pk_6dc0b4d0d3d9597bf297dfc1ab8da669",agentId:"c3e50dac-c853-4402-bd8f-6a1521556aae",transcript:"final"});
+const idle=()=>{live=false;btn.disabled=false;btn.className="";btn.textContent="Start the call"};
+call.on("call-start",()=>{live=true;btn.disabled=false;btn.className="live";btn.textContent="End the call";say("Connected. Asha is speaking.")});
+call.on("call-end",()=>{idle();say("Call ended. You can start another one.")});
+call.on("error",e=>{idle();say(errs[e.code]||"The call could not start. Please try again.");console.warn(e.code,e.message)});
+call.on("transcript",()=>{log.replaceChildren(...call.getTranscript().map(l=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=l.role==="user"?"You: ":"Asha: ";li.append(b,l.text||"");return li}));log.scrollTop=log.scrollHeight});
+btn.onclick=()=>{if(live){call.stop();return}btn.disabled=true;btn.textContent="Connecting";say("Connecting you to Asha.");log.replaceChildren();call.start().catch(()=>{})};}
+</script></body></html>

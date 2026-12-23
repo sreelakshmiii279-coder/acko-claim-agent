@@ -1,0 +1,56 @@
+{
+  "name": "file_claim",
+  "description": "Use this to register a new claim, only after verify_policy shows an active policy, you have read back the policy number, incident date, damage type and description in your previous turn, and the caller then answered that read-back with a clear yes. Never call it in the same turn as the read-back, on maybe, or more than once.",
+  "pre_call_message": {
+    "en": "Thank you. I am registering your claim now.",
+    "hi": "धन्यवाद। मैं आपका क्लेम अभी रजिस्टर कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "policy_number": {
+        "type": "string",
+        "description": "Verified policy number, for example POL-100101."
+      },
+      "incident_date": {
+        "type": "string",
+        "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+      },
+      "damage_type": {
+        "type": "string",
+        "enum": [
+          "collision",
+          "theft",
+          "flood",
+          "fire",
+          "glass",
+          "other"
+        ],
+        "description": "One of: collision, theft, flood, fire, glass, other."
+      },
+      "description": {
+        "type": "string",
+        "description": "One or two sentences in English on what happened, using only what the caller said."
+      }
+    },
+    "required": [
+      "policy_number",
+      "incident_date",
+      "damage_type",
+      "description"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "policy_number": "%(policy_number)s",
+      "incident_date": "%(incident_date)s",
+      "damage_type": "%(damage_type)s",
+      "description": "%(description)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+    "api_token": "Bearer ${CLAIM_API_TOKEN}",
+    "headers": {}
+  }
+}

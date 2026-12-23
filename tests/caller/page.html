@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><script src="/sdk.js"></script><script>
+let ctx, mic, call, rec, chunks=[], S={state:'idle',vol:0,quietSince:Date.now(),lines:[],errors:[]};
+async function begin(bad){
+  ctx=new AudioContext(); await ctx.resume(); mic=ctx.createMediaStreamDestination();
+  // faint line noise so the microphone track is never digitally silent
+  const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*0.0008;
+  const n=ctx.createBufferSource(); n.buffer=b; n.loop=true; n.connect(mic); n.start();
+  navigator.mediaDevices.getUserMedia=async()=>mic.stream.clone();
+  const el=document.createElement('audio'); el.autoplay=true; document.body.append(el);
+  const mix=ctx.createMediaStreamDestination(); window.mix=mix;
+  call=new BolnaWebCall({sessionUrl:'/session?bad='+(bad?1:''),transcript:'final',audioElement:el});
+  call.on('state-change',s=>S.state=s); call.on('error',e=>S.errors.push(e.code+': '+e.message));
+  call.on('call-end',e=>{S.end=e.reason});
+  call.on('volume-level',v=>{S.vol=v; if(v>0.02)S.quietSince=Date.now()});
+  call.on('transcript',()=>{S.lines=call.getTranscript()});
+  await call.start();
+  const t=setInterval(()=>{if(el.srcObject){clearInterval(t);ctx.createMediaStreamSource(el.srcObject).connect(mix);
+    rec=new MediaRecorder(mix.stream);rec.ondataavailable=e=>chunks.push(e.data);rec.start(1000)}},50);
+  S.id=call.getRunId();
+}
+async function say(url){const a=await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+  const s=ctx.createBufferSource(); s.buffer=a; s.connect(mic); s.connect(window.mix); s.start(); await new Promise(r=>s.onended=r);}
+async function finish(){try{await call.stop()}catch{} if(!rec)return ''; await new Promise(r=>{rec.onstop=r;rec.stop()});
+  const u=new Uint8Array(await new Blob(chunks).arrayBuffer()); let o=''; for(let i=0;i<u.length;i+=32768)o+=String.fromCharCode(...u.subarray(i,i+32768)); return btoa(o);}
+</script>

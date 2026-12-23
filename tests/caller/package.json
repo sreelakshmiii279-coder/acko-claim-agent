@@ -1,0 +1,13 @@
+{
+  "name": "claim-agent-caller",
+  "version": "1.0.0",
+  "description": "Automated voice caller for the claim agent",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  },
+  "private": true
+}

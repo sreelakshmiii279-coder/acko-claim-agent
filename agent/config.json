@@ -1,0 +1,193 @@
+{
+  "agent_name": "Acko Motor Claim Assistant",
+  "agent_welcome_message": "Hello, this is Asha, the A I claim assistant for Acko. You can speak in English or Hindi. If anyone is hurt, tell me right away. Otherwise, please tell me your policy number.",
+  "agent_type": "other",
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {
+        "execution": "parallel",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
+      "tools_config": {
+        "llm_agent": {
+          "agent_type": "simple_llm_agent",
+          "agent_flow_type": "streaming",
+          "llm_config": {
+            "provider": "openai",
+            "model": "gpt-4.1-mini",
+            "temperature": 0.1,
+            "max_tokens": 300,
+            "fallbacks": [
+              {
+                "provider": "azure",
+                "model": "azure/gpt-4.1-mini"
+              }
+            ]
+          }
+        },
+        "transcriber": {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "language": "en",
+          "stream": true,
+          "encoding": "linear16",
+          "sampling_rate": 16000,
+          "endpointing": 300,
+          "keywords": "Acko,POL,CLM,policy number,claim,surveyor,collision,date of birth,RC copy",
+          "fallbacks": [
+            {
+              "provider": "sarvam",
+              "model": "saaras:v4"
+            }
+          ]
+        },
+        "synthesizer": {
+          "provider": "elevenlabs",
+          "provider_config": {
+            "voice": "Riya Rao",
+            "voice_id": "wlmwDR77ptH6bKHZui0l",
+            "model": "eleven_flash_v2_5",
+            "temperature": 0.6,
+            "similarity_boost": 0.75,
+            "speed": 0.95
+          },
+          "stream": true,
+          "buffer_size": 150,
+          "audio_format": "wav",
+          "fallbacks": [
+            {
+              "provider": "sarvam",
+              "provider_config": {
+                "voice": "Simran",
+                "voice_id": "simran",
+                "model": "bulbul:v3",
+                "language": "en"
+              }
+            }
+          ]
+        },
+        "multilingual_config": {
+          "enabled": true,
+          "active_language": "en",
+          "language_switch_trigger": "requested_or_auto_detected",
+          "languages": {
+            "en": {
+              "transcriber": {
+                "language": "en"
+              },
+              "synthesizer": {
+                "provider": "elevenlabs",
+                "provider_config": {
+                  "voice": "Riya Rao",
+                  "voice_id": "wlmwDR77ptH6bKHZui0l",
+                  "model": "eleven_flash_v2_5",
+                  "temperature": 0.6,
+                  "similarity_boost": 0.75,
+                  "speed": 0.95
+                },
+                "stream": true,
+                "buffer_size": 150,
+                "audio_format": "wav",
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "provider_config": {
+                      "voice": "Simran",
+                      "voice_id": "simran",
+                      "model": "bulbul:v3",
+                      "language": "en"
+                    }
+                  }
+                ]
+              },
+              "system_prompt": "${PROMPT_EN}",
+              "agent_name": "Asha"
+            },
+            "hi": {
+              "transcriber": {
+                "provider": "sarvam",
+                "model": "saaras:v4",
+                "language": "hi",
+                "stream": true,
+                "encoding": "linear16",
+                "sampling_rate": 16000,
+                "endpointing": 300,
+                "keywords": "Acko,POL,CLM,policy number,claim,surveyor,collision,date of birth,RC copy",
+                "fallbacks": [
+                  {
+                    "provider": "deepgram",
+                    "model": "nova-3"
+                  }
+                ]
+              },
+              "synthesizer": {
+                "provider": "elevenlabs",
+                "provider_config": {
+                  "voice": "Riya Rao",
+                  "voice_id": "wlmwDR77ptH6bKHZui0l",
+                  "model": "eleven_flash_v2_5",
+                  "temperature": 0.6,
+                  "similarity_boost": 0.75,
+                  "speed": 0.95
+                },
+                "stream": true,
+                "buffer_size": 150,
+                "audio_format": "wav",
+                "fallbacks": [
+                  {
+                    "provider": "sarvam",
+                    "provider_config": {
+                      "voice": "Simran",
+                      "voice_id": "simran",
+                      "model": "bulbul:v3",
+                      "language": "hi"
+                    }
+                  }
+                ]
+              },
+              "system_prompt": "${PROMPT_HI}",
+              "agent_name": "आशा",
+              "handoff_message": "जी, हम हिंदी में बात करते हैं।",
+              "welcome_message": "नमस्ते, मैं आशा हूँ, एको की ए आई क्लेम सहायक। अगर किसी को चोट लगी है तो तुरंत बताइए। नहीं तो, अपना पॉलिसी नंबर बताइए।"
+            }
+          }
+        },
+        "input": {
+          "provider": "plivo",
+          "format": "wav"
+        },
+        "output": {
+          "provider": "plivo",
+          "format": "wav"
+        },
+        "api_tools": "${TOOLS}"
+      },
+      "task_config": {
+        "hangup_after_silence": 30,
+        "call_terminate": 600,
+        "incremental_delay": 300,
+        "number_of_words_for_interruption": 2,
+        "backchanneling": false,
+        "check_if_user_online": true,
+        "trigger_user_online_message_after": 12,
+        "check_user_online_message": {
+          "en": "Are you still there? Take your time.",
+          "hi": "क्या आप लाइन पर हैं? आराम से बताइए।"
+        },
+        "hangup_after_LLMCall": true,
+        "call_cancellation_prompt": "End the call only when the caller has clearly said they need nothing else or said goodbye, and the assistant has already said goodbye. Never end during verification, a read-back, a tool call or a transfer.",
+        "call_hangup_message": {
+          "en": "Thank you for calling Acko. Take care.",
+          "hi": "एको को कॉल करने के लिए धन्यवाद। अपना ध्यान रखिए।"
+        }
+      }
+    }
+  ]
+}
