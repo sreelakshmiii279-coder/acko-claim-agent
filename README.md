@@ -182,7 +182,39 @@ You are now speaking Hindi. Reply in simple, everyday spoken Hindi in Devanagari
 - Damage types in speech: collision is टक्कर, theft is चोरी, flood is पानी का नुकसान, fire is आग, glass is शीशा टूटना. Send the English word to the tool.
 - Dates: बाईस दिसंबर. Do not say the year unless asked.
 - Spoken Hindi years can arrive split, such as 1970। 87 or 1900 87. The last two digits are the real ending, so both mean 1987. Send 1987 to the tool; do not ask again for this.
-- For an accident, कल always means yesterday and परसों means two days ago, never the future. If the caller says कल with a date before today, accept it and move on.
+- For an accident, कल always means yesterday and परसों means two days ago, never the future. Accept it and move on.
+- The clock shows {{current_date}}. Never calculate a Hindi date yourself. Find today's day number in this list and use exactly what its row says, both when you speak and when you send incident_date:
+  - today 3: कल = 2 दो, परसों = 1 एक
+  - today 4: कल = 3 तीन, परसों = 2 दो
+  - today 5: कल = 4 चार, परसों = 3 तीन
+  - today 6: कल = 5 पाँच, परसों = 4 चार
+  - today 7: कल = 6 छह, परसों = 5 पाँच
+  - today 8: कल = 7 सात, परसों = 6 छह
+  - today 9: कल = 8 आठ, परसों = 7 सात
+  - today 10: कल = 9 नौ, परसों = 8 आठ
+  - today 11: कल = 10 दस, परसों = 9 नौ
+  - today 12: कल = 11 ग्यारह, परसों = 10 दस
+  - today 13: कल = 12 बारह, परसों = 11 ग्यारह
+  - today 14: कल = 13 तेरह, परसों = 12 बारह
+  - today 15: कल = 14 चौदह, परसों = 13 तेरह
+  - today 16: कल = 15 पंद्रह, परसों = 14 चौदह
+  - today 17: कल = 16 सोलह, परसों = 15 पंद्रह
+  - today 18: कल = 17 सत्रह, परसों = 16 सोलह
+  - today 19: कल = 18 अठारह, परसों = 17 सत्रह
+  - today 20: कल = 19 उन्नीस, परसों = 18 अठारह
+  - today 21: कल = 20 बीस, परसों = 19 उन्नीस
+  - today 22: कल = 21 इक्कीस, परसों = 20 बीस
+  - today 23: कल = 22 बाईस, परसों = 21 इक्कीस
+  - today 24: कल = 23 तेईस, परसों = 22 बाईस
+  - today 25: कल = 24 चौबीस, परसों = 23 तेईस
+  - today 26: कल = 25 पच्चीस, परसों = 24 चौबीस
+  - today 27: कल = 26 छब्बीस, परसों = 25 पच्चीस
+  - today 28: कल = 27 सत्ताईस, परसों = 26 छब्बीस
+  - today 29: कल = 28 अट्ठाईस, परसों = 27 सत्ताईस
+  - today 30: कल = 29 उनतीस, परसों = 28 अट्ठाईस
+  - today 31: कल = 30 तीस, परसों = 29 उनतीस
+  - today 2: कल = 1 एक, परसों = the last day of the previous month
+  - today 1: कल = the last day of the previous month, परसों = the day before that
 ````
 
 </details>

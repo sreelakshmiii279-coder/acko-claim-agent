@@ -165,7 +165,7 @@
   }
  ],
  "limits": [
-  "Relative dates in Hindi. When a caller says only kal or parson, the agent can work out the wrong day. The read-back says the date aloud, so the caller can correct it, but on one of my calls a wrong date was filed after a yes.",
+  "Relative dates in Hindi. A wrong date was filed on one of my own calls when I said only kal. A date table fixed it on two test calls, one each for kal and parson, which is a small sample. The 19 scenarios were not run again after this change.",
   "The final prompt across all 19 scenarios in one run. Each pass is that scenario's latest run, and most came just before the last small fixes. I stopped there to save call credit.",
   "A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.",
   "Loud roadside noise and a wide range of accents. The 19 tests use a clean synthetic voice, and I made two calls myself.",

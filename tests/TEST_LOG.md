@@ -55,10 +55,11 @@ Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a mi
 | Suresh files a claim in English and Hindi, recorded for the demo video | **PASS, but slow twice** | Filed after a clear yes with 22 December and collision (CLM-5265). Two replies took 4.9 s and 3.9 s, slower than any scripted test. Most of that, 4.2 s and 2.8 s, was speech recognition deciding I had finished. I ended the call as the claim number was being read out | `a1c841da-c157-4bdc-9d41-f3e7e35755de` |
 | Suresh files a claim in Hindi, saying only 'kal' (yesterday) for the date | **FAIL** | On 23 December the agent took kal as 20 December, I said yes, and it filed CLM-5230 with the wrong date. Scenario 15 missed this because its caller also says the date out loud | `a9e5673a-9a98-4fc7-ab22-039119cc7ca8` |
 | Attempted fix: Hindi number words and a rule to subtract the days (scripted caller, two calls) | **FAIL, undone** | Kal became 23 December and was filed. Parson (two days ago) became 27 December, which the claim API refused as a future date. I put the earlier prompt back | `5d91190a-cbe5-4aa0-ad56-3d1dc62ae1aa`, `03d1927a-a434-4626-9f12-fb6bdacbe19c` |
+| Second fix: a date table the agent looks up instead of calculating (scripted caller, two calls) | **PASS** | Kal became 22 December and was filed correctly (CLM-5948). Parson became 21 December and was read back correctly; the script ran out of lines before the final yes, so nothing was filed. On that call the agent did not ask if everyone was safe | `3a530523-2548-48b6-8380-7adc89fa8c93`, `2d59c00c-4ef0-4a5a-ad48-bea800f610a9` |
 
 ## Not proven yet
 
-- Relative dates in Hindi. When a caller says only kal or parson, the agent can work out the wrong day. The read-back says the date aloud, so the caller can correct it, but on one of my calls a wrong date was filed after a yes.
+- Relative dates in Hindi. A wrong date was filed on one of my own calls when I said only kal. A date table fixed it on two test calls, one each for kal and parson, which is a small sample. The 19 scenarios were not run again after this change.
 - The final prompt across all 19 scenarios in one run. Each pass is that scenario's latest run, and most came just before the last small fixes. I stopped there to save call credit.
 - A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.
 - Loud roadside noise and a wide range of accents. The 19 tests use a clean synthetic voice, and I made two calls myself.
