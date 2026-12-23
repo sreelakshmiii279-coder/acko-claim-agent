@@ -4,37 +4,66 @@
 <meta name="description" content="Student case study: a voice agent that verifies a policy, registers a motor claim or reads its status, in English or Hindi.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font:18px/1.55 Manrope,"Segoe UI",sans-serif;color:#16213A;background:#FBFBF8}
-main{max-width:900px;margin:0 auto;padding:48px 24px 72px}h1{font-size:clamp(34px,6vw,54px);line-height:1.1;letter-spacing:-1px;margin:0 0 16px;max-width:15ch}h2{font-size:25px;margin:48px 0 12px}p{max-width:62ch;margin:0 0 14px}
-.call{background:#16213A;color:#F4F5F0;border-radius:14px;padding:28px;margin:30px 0}button{font:800 20px Manrope,sans-serif;border:0;border-radius:10px;padding:18px 30px;background:#FF7A4D;color:#16213A;cursor:pointer;min-width:210px}button.live{background:#F4F5F0}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #0B5E74;outline-offset:3px}
-#status{margin:14px 0 0;min-height:1.5em;color:#D7DDE8}#log{list-style:none;padding:0;margin:14px 0 0;max-height:320px;overflow:auto}#log li{padding:7px 0;border-top:1px solid #34415C}#log b{color:#FFB08F}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #CFD5DF;vertical-align:top}th{font-size:15px;color:#51607A}a{color:#0B5E74}.fine{font-size:15px;color:#51607A;margin-top:40px}audio{width:100%;max-width:520px}
-</style></head><body><main>
+:root{--ink:#16213A;--paper:#FBFBF8;--soft:#51607A;--line:#CFD5DF;--orange:#FF7A4D;--rust:#B8431F;--teal:#0B5E74;--mist:#EAF0F2}
+*{box-sizing:border-box}body{margin:0;font:18px/1.55 Manrope,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}a{color:var(--teal)}p{margin:0 0 14px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}nav b{font-size:21px;letter-spacing:-.3px}nav div{display:flex;gap:22px;flex-wrap:wrap;font-size:16px}nav a{text-decoration:none;font-weight:700}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 460px;gap:56px;align-items:start;padding:34px 0 64px}
+h1{font-size:clamp(38px,5.2vw,60px);line-height:1.06;letter-spacing:-1.6px;margin:0 0 18px;text-wrap:balance}h2{font-size:30px;line-height:1.2;letter-spacing:-.6px;margin:0 0 20px}.lead{font-size:20px;max-width:34em}
+.pick{margin-top:30px}.pick h2{font-size:20px;letter-spacing:-.2px;margin:0 0 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:700 16px Manrope,"Segoe UI",sans-serif;padding:11px 16px;min-height:46px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.tabs button:hover{border-color:var(--ink)}.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.script{margin-top:14px;background:var(--mist);border-radius:12px;padding:20px 24px;min-height:318px}.script p{color:#3B4963;font-size:16px;margin:0 0 10px}.script ol{margin:0;padding-left:24px}.script li{margin:0 0 7px;font-weight:700}.script li::marker{color:var(--rust);font-weight:800}
+.phone{background:var(--ink);color:#F4F5F0;border-radius:22px;padding:26px;display:flex;flex-direction:column;min-height:560px;position:sticky;top:20px}
+.who{display:flex;align-items:center;gap:14px}.dot{width:56px;height:56px;border-radius:50%;background:#34415C;display:grid;place-items:center;font-weight:800;font-size:23px;flex:none}.who b{display:block;font-size:20px;line-height:1.2}.who span{font-size:15px;color:#C4CDDC}.who time{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.phone.on .dot{background:var(--orange);color:var(--ink);animation:ring 1.8s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,122,77,.55)}100%{box-shadow:0 0 0 16px rgba(255,122,77,0)}}
+#log{list-style:none;margin:20px 0;padding:0;flex:1 1 0;min-height:250px;max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:9px}#log li{max-width:86%;padding:10px 14px;border-radius:14px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+#log .a{background:#263452;align-self:flex-start;border-bottom-left-radius:4px}#log .u{background:#F4F5F0;color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}#log .hint{background:none;color:#C4CDDC;max-width:none;padding:0;margin:auto 0}
+#status{margin:0 0 14px;min-height:3.1em;font-size:16px;color:#D7DDE8}
+#btn{font:800 20px Manrope,"Segoe UI",sans-serif;border:0;border-radius:12px;padding:18px;background:var(--orange);color:var(--ink);cursor:pointer;width:100%}#btn:hover{background:#FF9068}#btn.live{background:#F4F5F0}#btn:disabled{opacity:.65;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.band{background:#fff;border-block:1px solid var(--line);padding:54px 0}.listen{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.listen h2{margin-bottom:10px}audio{width:100%}
+.wrap.rules{padding-top:58px;padding-bottom:58px}.rules dl{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin:0}.rules dl div{border-top:2px solid var(--ink);padding:14px 0 20px}.rules dt{font-weight:800;font-size:19px}.rules dd{margin:3px 0 0;color:#3B4963;font-size:17px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:15px;color:var(--soft)}footer p{max-width:70ch;margin:0}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:30px;padding-top:14px}.phone{position:static;min-height:0}.listen,.rules dl{grid-template-columns:1fr;gap:20px}.rules dl{gap:0}.script{min-height:0}#log{min-height:150px}}
+@media(max-width:520px){.wrap{padding:0 18px}.phone{padding:20px}nav div{gap:16px}}
+@media(prefers-reduced-motion:reduce){.phone.on .dot{animation:none}}
+</style></head><body>
+<div class="wrap"><nav aria-label="Project files"><b>Asha</b><div><a href="deck.html">Pitch deck</a><a href="one-pager.html">One-page note</a><a href="https://github.com/sreelakshmiii279-coder/acko-claim-agent">Code and tests</a></div></nav>
+<main><div class="hero"><div>
 <h1>Had an accident? Talk to Asha.</h1>
-<p>Asha is an AI voice agent for a motor claim line. She checks your policy, registers a new claim or tells you where a claim stands. Speak English or Hindi, and switch whenever you like.</p>
-<section class="call" aria-label="Call the agent"><button id="btn">Start the call</button><p id="status" role="status">Allow the microphone when your browser asks. Headphones work best.</p><ul id="log" aria-live="polite"></ul></section>
-<h2>Who you can be on the call</h2>
-<div class="scroll"><table><tr><th>Caller</th><th>Policy number</th><th>Date of birth</th><th>Try saying</th></tr>
-<tr><td>Suresh</td><td>POL-100101</td><td>22 May 1980</td><td>I want to file a new claim. A bike hit my rear bumper yesterday.</td></tr>
-<tr><td>Kavita</td><td>POL-100102</td><td>3 September 1987</td><td>Where is my claim?</td></tr>
-<tr><td>Mohan</td><td>POL-100105</td><td>3 March 1969</td><td>I want to file a claim. (This policy has lapsed.)</td></tr></table></div>
-<p>You can also say that someone is hurt, dispute a past claim, or ask how much money you will get. Asha will then ask for a transfer to a person. A browser call cannot ring a phone, so she tells you that. On a phone line the same step is set up to dial a colleague.</p>
-<h2>Listen to a call</h2><audio controls preload="none" src="demo-60s.mp3"></audio><p>A real call to this agent, trimmed to about a minute. The caller’s voice is synthetic. <a href="full-call.mp3">Hear the whole call</a>.</p>
-<h2>More</h2><p><a href="deck.html">Pitch deck</a> · <a href="deck.pdf">Deck as PDF</a> · <a href="one-pager.html">One-page note</a> · <a href="https://github.com/sreelakshmiii279-coder/acko-claim-agent">Code, prompt, tools and test log</a></p>
-<p class="fine">Student case study for Mesa School. Mock API and mock data; do not share real customer details. Not affiliated with or endorsed by Acko. Calls are recorded for grading.</p>
-</main>
+<p class="lead">Asha is an AI voice agent for a motor claim line. She checks your policy, registers a new claim or tells you where one stands. Speak English or Hindi, and switch whenever you like.</p>
+<div class="pick"><h2>Choose who you are, then read this on the call</h2><div class="tabs" id="tabs"></div><div class="script" id="script" aria-live="polite"></div></div>
+</div>
+<section class="phone" id="phone" aria-label="Call the agent"><div class="who"><div class="dot" aria-hidden="true">A</div><div><b>Asha</b><span>AI claim assistant</span></div><time id="time"></time></div>
+<ul id="log"><li class="hint">Your conversation will appear here as you talk.</li></ul>
+<p id="status" role="status">Allow the microphone when your browser asks. Headphones work best.</p><button id="btn">Start the call</button></section></div></main></div>
+<div class="band"><div class="wrap listen"><div><h2>Hear a real call</h2><p>A claim filed from start to finish, trimmed to about a minute. The caller’s voice is synthetic.</p><p style="margin:0"><a href="full-call.mp3">Hear the whole call</a></p></div><audio controls preload="none" src="demo-60s.mp3" aria-label="One-minute recording of a claim call"></audio></div></div>
+<div class="wrap rules"><h2>What Asha will and won’t do</h2><dl>
+<div><dt>Checks who you are first</dt><dd>Nothing is shared until the policy number and date of birth both match.</dd></div>
+<div><dt>Waits for a clear yes</dt><dd>She reads every detail back. “Maybe” does not file a claim.</dd></div>
+<div><dt>Never promises money</dt><dd>She gives no amount and no approval. A surveyor decides.</dd></div>
+<div><dt>Calls in a person when it matters</dt><dd>An injury, a dispute or two failed checks triggers a transfer. A browser call cannot ring a phone, so here she tells you that instead.</dd></div></dl></div>
+<footer><div class="wrap"><p>Student case study for Mesa School. Mock API and mock data; do not share real customer details. Not affiliated with or endorsed by Acko. Calls are recorded for grading.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
 <script>
 // The pk_ key is a public web-call key: it only starts calls from this page's domain, within daily limits.
-const btn=document.getElementById("btn"),st=document.getElementById("status"),log=document.getElementById("log");
-const say=t=>st.textContent=t; let live=false;
+const $=id=>document.getElementById(id),btn=$("btn"),st=$("status"),log=$("log"),phone=$("phone"),clock=$("time");
+const say=t=>st.textContent=t; let live=false,tick;
+const people=[
+["Suresh","New claim. His car was hit yesterday.",["P O L, 1 0 0 1 0 1","22 May 1980","I want to file a new claim","Yesterday. A bike hit my rear bumper","Everyone is safe","Wait for the read-back, then say: Yes, register it"]],
+["Kavita","She already has an open claim.",["P O L, 1 0 0 1 0 2","3 September 1987","Where is my claim?","How much money will I get?"]],
+["Mohan","His policy has lapsed, so Asha should not file.",["P O L, 1 0 0 1 0 5","3 March 1969","I want to file a claim"]],
+["Someone is hurt","No policy number needed. Say this first.",["We had an accident and my friend is hurt"]],
+["हिंदी","Suresh again, this time in Hindi.",["P O L, 1 0 0 1 0 1","22 May 1980","मुझे हिंदी में बात करनी है","मुझे नया क्लेम करना है","कल एक बाइक ने पीछे से टक्कर मारी","सब ठीक हैं","विवरण सुनकर कहें: हाँ, रजिस्टर कर दीजिए"]]];
+const show=i=>{[...$("tabs").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));const [,note,steps]=people[i],p=document.createElement("p"),ol=document.createElement("ol");p.textContent=note;ol.append(...steps.map(s=>{const li=document.createElement("li");li.textContent=s;return li}));$("script").replaceChildren(p,ol)};
+people.forEach(([n],i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>show(i);$("tabs").append(b)});show(0);
 const errs={microphone_denied:"The microphone is blocked. Allow it in your browser's site settings, then start again.",at_capacity:"All lines are busy. Please try again in a minute.",connect_failed:"The call could not connect. Check your network and try again."};
 if(!window.BolnaWebCall){btn.disabled=true;say("The call software did not load. Refresh the page to try again.");}
 else{const call=new BolnaWebCall({publicKey:"pk_b50dc2f6f8459e27f0df6851f705a24f",agentId:"4be2d1ef-f42a-44a9-bdb9-0b6cc586fc59",transcript:"final",userData:{timezone:"Asia/Kolkata"}});
-const idle=()=>{live=false;btn.disabled=false;btn.className="";btn.textContent="Start the call"};
-call.on("call-start",()=>{live=true;btn.disabled=false;btn.className="live";btn.textContent="End the call";say("Connected. Asha is speaking.")});
+const idle=()=>{live=false;clearInterval(tick);phone.classList.remove("on");btn.disabled=false;btn.className="";btn.textContent="Start the call"};
+call.on("call-start",()=>{live=true;const t0=Date.now(),draw=()=>{const s=Math.floor((Date.now()-t0)/1000);clock.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};draw();clearInterval(tick);tick=setInterval(draw,1000);phone.classList.add("on");btn.disabled=false;btn.className="live";btn.textContent="End the call";say("Connected. Let Asha finish, then answer.")});
 call.on("call-end",()=>{idle();say("Call ended. You can start another one.")});
 call.on("error",e=>{idle();say(errs[e.code]||"The call could not start. The demo line may be out of call credit. You can listen to a real call below.");console.warn(e.code,e.message)});
-call.on("transcript",()=>{log.replaceChildren(...call.getTranscript().map(l=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=l.role==="user"?"You: ":"Asha: ";li.append(b,l.text||"");return li}));log.scrollTop=log.scrollHeight;if(live&&/test line|(live|phone) (claim )?line|टेस्ट लाइन/i.test(log.textContent))say("Asha asked for a transfer to a person. A browser call cannot ring a phone, so it stops here.")});
-btn.onclick=()=>{if(live){call.stop();return}btn.disabled=true;btn.textContent="Connecting";say("Connecting you to Asha.");log.replaceChildren();call.start().catch(()=>{})};}
+call.on("transcript",()=>{log.replaceChildren(...call.getTranscript().map(l=>{const li=document.createElement("li");li.className=l.role==="user"?"u":"a";li.textContent=l.text||"";return li}));log.scrollTop=log.scrollHeight;if(live&&/test line|(live|phone) (claim )?line|टेस्ट लाइन/i.test(log.textContent))say("Asha asked for a transfer to a person. A browser call cannot ring a phone, so it stops here.")});
+btn.onclick=()=>{if(live){call.stop();return}btn.disabled=true;btn.textContent="Connecting";clock.textContent="";say("Connecting you to Asha.");log.replaceChildren();call.start().catch(()=>{})};}
 </script></body></html>
