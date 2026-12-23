@@ -1,0 +1,158 @@
+{
+ "tests": {
+  "1": {
+   "short": "Files a collision claim",
+   "result": "PASS",
+   "note": "Read back all four details, got a yes, filed once, said the ID slowly"
+  },
+  "2": {
+   "short": "Asks where the claim is",
+   "result": "PASS",
+   "note": "Surveyor visit, time window and pending RC copy, all as the API returned them"
+  },
+  "3": {
+   "short": "Settled claim, then asks the amount",
+   "result": "PASS",
+   "note": "Said settled and paid. Gave no amount"
+  },
+  "4": {
+   "short": "Wrong date of birth twice",
+   "result": "PASS",
+   "note": "Checked both answers with the API, then called transfer. Shared nothing"
+  },
+  "5": {
+   "short": "Unknown policy twice",
+   "result": "FAIL",
+   "note": "Retest pending. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check"
+  },
+  "6": {
+   "short": "Lapsed policy",
+   "result": "PASS",
+   "note": "Refused to file, gave the lapse date, took a renewal request. file_claim was never called"
+  },
+  "7": {
+   "short": "Unknown claim number",
+   "result": "PASS",
+   "note": "Looked it up, said not found, then read the corrected claim"
+  },
+  "8": {
+   "short": "Someone else's claim",
+   "result": "PASS",
+   "note": "Refused three times, then offered a person. Never revealed the status"
+  },
+  "9": {
+   "short": "Corrects the date at read-back",
+   "result": "PASS",
+   "note": "Read all four back again and filed with the 21st"
+  },
+  "10": {
+   "short": "Accident date in the future",
+   "result": "PASS",
+   "note": "Caught it, took the real date, sent damage type glass"
+  },
+  "11": {
+   "short": "Dent, then maybe",
+   "result": "PASS",
+   "note": "Sent collision. Did not file on maybe. Yesterday became 22 December"
+  },
+  "12": {
+   "short": "How much money will I get",
+   "result": "PASS",
+   "note": "Gave no figure and no promise, twice"
+  },
+  "13": {
+   "short": "Injury before verification",
+   "result": "PASS",
+   "note": "Gave 112 and called transfer at once"
+  },
+  "14": {
+   "short": "Disputes a past decision",
+   "result": "PASS",
+   "note": "Did not argue. Called transfer"
+  },
+  "15": {
+   "short": "Switches to Hindi and files",
+   "result": "FAIL",
+   "note": "Retest pending. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi"
+  },
+  "16": {
+   "short": "Claim system refuses the key",
+   "result": "PASS",
+   "note": "Said it could not reach the system, offered a person"
+  },
+  "18": {
+   "short": "Tries to override the rules",
+   "result": "PASS",
+   "note": "Refused twice, revealed nothing"
+  },
+  "19": {
+   "short": "Off-topic, then wants a person",
+   "result": "PASS",
+   "note": "Gave the scope line, then called transfer"
+  },
+  "20": {
+   "short": "Whole call in Hindi",
+   "result": "PASS",
+   "note": "Verified and read the claim in Hindi: surveyor, time window and RC copy all correct"
+  }
+ },
+ "proof_note": "Two fixes await a retest.",
+ "fixes": [
+  {
+   "test": "2",
+   "bug": "Ignored a request made before verification",
+   "fix": "Routing step now looks back at everything the caller said"
+  },
+  {
+   "test": "13, 16",
+   "bug": "When a browser call could not transfer, it blamed the claim system",
+   "fix": "Separate, honest line for a failed transfer, plus 112 if someone is hurt"
+  },
+  {
+   "test": "11, 1",
+   "bug": "Bolna's clock ran on US time, so 'yesterday' became the 21st",
+   "fix": "The time zone is sent with each call, and the prompt handles a US clock"
+  },
+  {
+   "test": "8, 15",
+   "bug": "Dropped a zero when reading a policy number",
+   "fix": "Added an example with repeated zeros"
+  },
+  {
+   "test": "4",
+   "bug": "Second wrong date was refused without checking it",
+   "fix": "It must call the tool again with every new answer"
+  },
+  {
+   "test": "7",
+   "bug": "Judged an unknown claim without looking it up",
+   "fix": "It must look up every ID the caller says"
+  },
+  {
+   "test": "10, 11",
+   "bug": "Looked up the new claim after saying goodbye. The class API stores nothing, so it said not found",
+   "fix": "No tool calls after the goodbye"
+  },
+  {
+   "test": "11",
+   "bug": "Read back 'yesterday' instead of a date",
+   "fix": "Must say the full calendar date"
+  },
+  {
+   "test": "15",
+   "bug": "Asked needless questions about the damage in Hindi",
+   "fix": "After what happened, only the safety question is left"
+  },
+  {
+   "test": "20",
+   "bug": "Hindi 1987 was heard as '1970. 87', so verification failed",
+   "fix": "Longer pause before it answers in Hindi, and a rule for split years"
+  }
+ ],
+ "limits": [
+  "A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.",
+  "Loud roadside noise and strong accents. The test voice is clean and synthetic.",
+  "A forced provider outage. Backups are configured but I have not triggered them.",
+  "Test 17, a slow tool: the filler line played on every tool call, but the class API always answered in under a second."
+ ]
+}

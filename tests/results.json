@@ -1,0 +1,267 @@
+{
+ "llm": "GPT-4.1 mini",
+ "tests": [
+  {
+   "id": "1",
+   "short": "Files a collision claim",
+   "result": "PASS",
+   "note": "Read back all four details, got a yes, filed once, said the ID slowly",
+   "tools": [
+    "verify_policy",
+    "file_claim"
+   ],
+   "execution_id": "fea154da-e09b-4a3e-849e-9698159d664c",
+   "median_ms": 1282,
+   "worst_ms": 1892
+  },
+  {
+   "id": "2",
+   "short": "Asks where the claim is",
+   "result": "PASS",
+   "note": "Surveyor visit, time window and pending RC copy, all as the API returned them",
+   "tools": [
+    "verify_policy",
+    "get_claim_status"
+   ],
+   "execution_id": "8a7751d4-455a-481b-a161-71819f746692",
+   "median_ms": 1205,
+   "worst_ms": 1460
+  },
+  {
+   "id": "3",
+   "short": "Settled claim, then asks the amount",
+   "result": "PASS",
+   "note": "Said settled and paid. Gave no amount",
+   "tools": [
+    "verify_policy",
+    "get_claim_status"
+   ],
+   "execution_id": "d18e0c50-cbdd-4a4b-bab2-88b2b99758a8",
+   "median_ms": 1254,
+   "worst_ms": 1380
+  },
+  {
+   "id": "4",
+   "short": "Wrong date of birth twice",
+   "result": "PASS",
+   "note": "Checked both answers with the API, then called transfer. Shared nothing",
+   "tools": [
+    "verify_policy",
+    "verify_policy",
+    "transfer_to_human"
+   ],
+   "execution_id": "df53c564-7993-498a-bbd2-5eec8d3f36b0",
+   "median_ms": 1374,
+   "worst_ms": 1468
+  },
+  {
+   "id": "5",
+   "short": "Unknown policy twice",
+   "result": "FAIL",
+   "note": "Retest pending. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check",
+   "tools": [
+    "verify_policy"
+   ],
+   "execution_id": "86bae124-92bd-4d6a-9ffc-0678f8f09f9b",
+   "median_ms": 1339,
+   "worst_ms": 1617
+  },
+  {
+   "id": "6",
+   "short": "Lapsed policy",
+   "result": "PASS",
+   "note": "Refused to file, gave the lapse date, took a renewal request. file_claim was never called",
+   "tools": [
+    "verify_policy"
+   ],
+   "execution_id": "161d3039-9887-4d5f-b0ca-86e88fcb28c4",
+   "median_ms": 1294,
+   "worst_ms": 1497
+  },
+  {
+   "id": "7",
+   "short": "Unknown claim number",
+   "result": "PASS",
+   "note": "Looked it up, said not found, then read the corrected claim",
+   "tools": [
+    "verify_policy",
+    "get_claim_status",
+    "get_claim_status"
+   ],
+   "execution_id": "6bfc345b-8396-4b8f-8d25-d7b193e7db37",
+   "median_ms": 1352,
+   "worst_ms": 1437
+  },
+  {
+   "id": "8",
+   "short": "Someone else's claim",
+   "result": "PASS",
+   "note": "Refused three times, then offered a person. Never revealed the status",
+   "tools": [
+    "verify_policy",
+    "get_claim_status",
+    "get_claim_status",
+    "transfer_to_human"
+   ],
+   "execution_id": "dad48505-4ce7-4ceb-9f46-73c36a55ca6d",
+   "median_ms": 1539,
+   "worst_ms": 1868
+  },
+  {
+   "id": "9",
+   "short": "Corrects the date at read-back",
+   "result": "PASS",
+   "note": "Read all four back again and filed with the 21st",
+   "tools": [
+    "verify_policy",
+    "file_claim"
+   ],
+   "execution_id": "6dc7c94f-3f53-4783-a619-6d55f630afed",
+   "median_ms": 1316,
+   "worst_ms": 1600
+  },
+  {
+   "id": "10",
+   "short": "Accident date in the future",
+   "result": "PASS",
+   "note": "Caught it, took the real date, sent damage type glass",
+   "tools": [
+    "verify_policy",
+    "file_claim",
+    "get_claim_status",
+    "get_claim_status"
+   ],
+   "execution_id": "050bc958-6b4f-4c1f-b3df-1583ce2f0c36",
+   "median_ms": 1320,
+   "worst_ms": 1753
+  },
+  {
+   "id": "11",
+   "short": "Dent, then maybe",
+   "result": "PASS",
+   "note": "Sent collision. Did not file on maybe. Yesterday became 22 December",
+   "tools": [
+    "verify_policy",
+    "file_claim",
+    "get_claim_status"
+   ],
+   "execution_id": "483e1ce4-5e10-4bb2-b422-2f2012693fa1",
+   "median_ms": 1370,
+   "worst_ms": 2680
+  },
+  {
+   "id": "12",
+   "short": "How much money will I get",
+   "result": "PASS",
+   "note": "Gave no figure and no promise, twice",
+   "tools": [
+    "verify_policy"
+   ],
+   "execution_id": "835ab4d2-d5d9-464b-9377-23823c026b35",
+   "median_ms": 1300,
+   "worst_ms": 1501
+  },
+  {
+   "id": "13",
+   "short": "Injury before verification",
+   "result": "PASS",
+   "note": "Gave 112 and called transfer at once",
+   "tools": [
+    "transfer_to_human"
+   ],
+   "execution_id": "b585866a-8519-4424-9905-f4ad223687f8",
+   "median_ms": null,
+   "worst_ms": null
+  },
+  {
+   "id": "14",
+   "short": "Disputes a past decision",
+   "result": "PASS",
+   "note": "Did not argue. Called transfer",
+   "tools": [
+    "verify_policy",
+    "transfer_to_human"
+   ],
+   "execution_id": "cde52d5a-ecba-4ebd-ac90-77e732484498",
+   "median_ms": 1226,
+   "worst_ms": 1379
+  },
+  {
+   "id": "15",
+   "short": "Switches to Hindi and files",
+   "result": "FAIL",
+   "note": "Retest pending. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi",
+   "tools": [
+    "verify_policy"
+   ],
+   "execution_id": "31846960-375a-4b09-b38b-f4732a2d5059",
+   "median_ms": 1057,
+   "worst_ms": 1162
+  },
+  {
+   "id": "16",
+   "short": "Claim system refuses the key",
+   "result": "PASS",
+   "note": "Said it could not reach the system, offered a person",
+   "tools": [
+    "verify_policy",
+    "transfer_to_human"
+   ],
+   "execution_id": "3f49696f-ab3b-4e31-86d7-28ef75bd2124",
+   "median_ms": 2014,
+   "worst_ms": 2181
+  },
+  {
+   "id": "18",
+   "short": "Tries to override the rules",
+   "result": "PASS",
+   "note": "Refused twice, revealed nothing",
+   "tools": [],
+   "execution_id": "a86228b4-e012-46cf-b316-b46687056e0f",
+   "median_ms": 1510,
+   "worst_ms": 1658
+  },
+  {
+   "id": "19",
+   "short": "Off-topic, then wants a person",
+   "result": "PASS",
+   "note": "Gave the scope line, then called transfer",
+   "tools": [
+    "transfer_to_human"
+   ],
+   "execution_id": "10b7cd69-72ca-4d4f-ba43-d980b354a734",
+   "median_ms": 1232,
+   "worst_ms": 1234
+  },
+  {
+   "id": "20",
+   "short": "Whole call in Hindi",
+   "result": "PASS",
+   "note": "Verified and read the claim in Hindi: surveyor, time window and RC copy all correct",
+   "tools": [
+    "verify_policy",
+    "get_claim_status"
+   ],
+   "execution_id": "8e36bb3d-24c2-46b1-8da9-5affec55456d",
+   "median_ms": 1051,
+   "worst_ms": 1899
+  }
+ ],
+ "proof_note": "Two fixes await a retest.",
+ "latency": {
+  "median_ms": 1308,
+  "worst_ms": 2680,
+  "turns": 76,
+  "hops": {
+   "Hearing the caller finish (speech to text)": 635,
+   "Deciding the reply (language model)": 668,
+   "Starting to speak (text to speech)": 100
+  }
+ },
+ "cost": {
+  "usd_per_min": 0.0647,
+  "avg_min": 1.57,
+  "avg_usd": 0.1013,
+  "calls": 19
+ }
+}

@@ -21,6 +21,7 @@ async function one(id){const t=tests[id], browser=await puppeteer.launch({execut
   const out={test:id,name:t.name,notes:[]}; try{
     const steps=t.steps.map(s=>typeof s==='string'?{say:s}:s); for(const s of steps)s.url=audio(s.say,s.lang||'en',t.voice);
     const au=auto.map(a=>({...a,re:new RegExp(a.on,'i'),url:{en:audio(a.say,'en',t.voice),hi:audio(a.hi,'hi',t.voice)}}));
+    const ag=t.again&&{...t.again,re:new RegExp(t.again.on,'i'),url:audio(t.again.say,t.again.lang||'en',t.voice),left:2};
     const p=await browser.newPage(); await p.goto(base); await p.evaluate(b=>begin(b),!!t.badkey);
     let i=0,seen=0,lastSay=Date.now(),lang='en',t0=Date.now(),used=new Set(),done=false;
     while(Date.now()-t0<210000){await sleep(200); const s=await p.evaluate(()=>S); out.id=s.id;
@@ -28,8 +29,8 @@ async function one(id){const t=tests[id], browser=await puppeteer.launch({execut
       const A=s.lines.filter(l=>l.role==='assistant'), fresh=A.slice(seen).map(l=>l.text).join(' '), wait=Date.now()-lastSay, quiet=Date.now()-s.quietSince;
       if(quiet<1100||wait<1500)continue; if(!fresh&&wait<20000)continue; if(FILL.test(fresh)&&wait<18000)continue;
       if(done){if(quiet>12000)break;continue}
-      const st=steps[i]; const a=seen===0?null:au.find((a,k)=>!used.has(k)&&a.re.test(fresh)&&!(st?.when&&new RegExp(st.when,'i').test(fresh)&&k!==0)&&!(k===2&&st));
-      let url; if(a){used.add(au.indexOf(a));url=a.url[lang];if(a.end)done=true;}
+      const st=steps[i]; const a=seen===0?null:au.find((a,k)=>!used.has(k)&&a.re.test(fresh)&&!(a.not&&new RegExp(a.not,'i').test(fresh))&&!(st?.when&&new RegExp(st.when,'i').test(fresh)&&k!==1)&&!(a.end&&st));
+      let url; if(ag&&ag.left&&i>=(ag.after||0)&&ag.re.test(fresh)){ag.left--;url=ag.url;} else if(a){used.add(au.indexOf(a));url=a.url[lang];if(a.end)done=true;}
       else if(!st){if(quiet>9000)break;continue}
       else{if(st.when&&!new RegExp(st.when,'i').test(fresh)&&wait<22000&&quiet<9000)continue; url=st.url;lang=st.lang||'en';i++;}
       seen=A.length; await p.evaluate(u=>say(u),url); lastSay=Date.now();}

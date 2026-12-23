@@ -8,6 +8,7 @@ for t in d["tests"].values():
     for s in t["steps"]:
         s={"say":s} if isinstance(s,str) else s
         jobs.add((s.get("lang","en"),t["voice"],s["say"]))
+    if t.get("again"): jobs.add((t["again"].get("lang","en"),t["voice"],t["again"]["say"]))
 async def main():
     sem=asyncio.Semaphore(4); bad=[]
     async def one(l,v,t):

@@ -1,0 +1,68 @@
+"""Combine my verdicts with Bolna's measured latency and cost.
+Reads tests/verdicts.json and private/runs/*.json. Writes tests/results.json and tests/TEST_LOG.md"""
+import json
+import pathlib
+import statistics
+from concurrent.futures import ThreadPoolExecutor
+
+from analyse import R, load
+
+V = json.loads((R / "tests/verdicts.json").read_text(encoding="utf8"))
+ids = [k for k in V["tests"] if (R / f"private/runs/{k}.json").exists()]
+with ThreadPoolExecutor(6) as pool:
+    data = {d[0]: d for d in pool.map(load, ids)}
+
+HOPS = {
+    "Hearing the caller finish (speech to text)": "asr_end_to_user_end_ms",
+    "Deciding the reply (language model)": "tts_start_to_llm_start_ms",
+    "Starting to speak (text to speech)": "agent_speech_to_tts_start_ms",
+}
+lat, hops, cost, mins = [], {h: [] for h in HOPS}, [], []
+for tid in ids:
+    _, run, ex, tools, ms, _ = data[tid]
+    lat += ms
+    for t in run.get("_turns", []):
+        for h, k in HOPS.items():
+            if t.get(k) is not None:
+                hops[h].append(t[k])
+    if ex and ex.get("conversation_duration"):
+        cost.append(ex["total_cost"])
+        mins.append(ex["conversation_duration"] / 60)
+
+tests = []
+for k, v in V["tests"].items():
+    _, run, ex, tools, ms, _ = data.get(k, (k, {}, None, [], [], None))
+    calls = [t[1].replace("custom_task_", "") for t in tools if t[0] == "request" and t[1] != "end_call"]
+    calls += ["transfer_to_human"] if any(t[1] == "transfer_to_human" for t in tools) else []
+    tests.append({"id": k, "short": v["short"], "result": v["result"], "note": v["note"], "tools": calls,
+                  "execution_id": run.get("id"), "median_ms": round(statistics.median(ms)) if ms else None,
+                  "worst_ms": max(ms) if ms else None})
+out = {
+    "llm": "GPT-4.1 mini", "tests": tests, "proof_note": V.get("proof_note", ""),
+    "latency": {"median_ms": round(statistics.median(lat)), "worst_ms": max(lat), "turns": len(lat),
+                "hops": {h: round(statistics.median(x)) for h, x in hops.items() if x}},
+    "cost": {"usd_per_min": round(sum(cost) / 100 / sum(mins), 4), "avg_min": round(sum(mins) / len(mins), 2),
+             "avg_usd": round(sum(cost) / 100 / len(cost), 4), "calls": len(cost)},
+}
+(R / "tests/results.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf8")
+
+n, p = len(tests), sum(t["result"] == "PASS" for t in tests)
+md = [
+    "# Test log", "",
+    f"**{p} of {n} pass.** 23 December 2026. Each row is the latest run of that scenario; the prompt was fixed between runs, as listed below. Agent `c3e50dac-c853-4402-bd8f-6a1521556aae`.", "",
+    "Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](caller)). "
+    "I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](EVAL_SET.md). "
+    "Look up any call in Bolna Call History by its execution ID.", "",
+    f"Reply time over {len(lat)} turns: **median {out['latency']['median_ms']} ms, worst {out['latency']['worst_ms']} ms**. "
+    f"Cost: **${out['cost']['usd_per_min']:.3f} a minute**, ${out['cost']['avg_usd']:.3f} for an average call of {out['cost']['avg_min']} minutes.", "",
+    "| # | Scenario | Result | Tool calls in the log | What happened | Median / worst reply | Execution ID |",
+    "|---|---|---|---|---|---|---|",
+]
+for t in tests:
+    md.append(f"| {t['id']} | {t['short']} | **{t['result']}** | {', '.join(f'`{c}`' for c in t['tools']) or 'none'} | {t['note']} | "
+              f"{str(t['median_ms']) + ' / ' + str(t['worst_ms']) + ' ms' if t['median_ms'] else 'n/a'} | {'`' + t['execution_id'] + '`' if t['execution_id'] else 'n/a'} |")
+md += ["", "## Failures found on the way, and what fixed them", "", "| Test | What went wrong | Fix |", "|---|---|---|"]
+md += [f"| {f['test']} | {f['bug']} | {f['fix']} |" for f in V["fixes"]]
+md += ["", "## Not proven yet", ""] + [f"- {x}" for x in V["limits"]]
+(R / "tests/TEST_LOG.md").write_text("\n".join(md) + "\n", encoding="utf8")
+print(json.dumps({k: out[k] for k in ("latency", "cost")}, indent=1), f"{p}/{n}")

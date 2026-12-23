@@ -16,6 +16,7 @@ def load(tid):
     tools = [(l.get("type"), l.get("tool_name"), str(l.get("data"))) for l in logs if l.get("component") == "function_call"]
     llm = next((l["data"] for l in logs if l.get("component") == "llm" and l.get("type") == "request"), "")
     turns = [t for t in (d.get("progression") or {}).get("turns", []) if t.get("asr_end_to_user_end_ms") is not None]
+    run['_turns'] = turns
     lat = [round(sum(t.get(k) or 0 for k in ("asr_end_to_user_end_ms","llm_start_to_asr_end_ms","tts_start_to_llm_start_ms","agent_speech_to_tts_start_ms"))) for t in turns]
     return tid, run, ex, tools, lat, llm
 if __name__ == "__main__":
@@ -23,7 +24,7 @@ if __name__ == "__main__":
     alll = []
     with ThreadPoolExecutor(6) as ex_:
         for tid, run, ex, tools, lat, llm in ex_.map(load, ids):
-            alll += lat; m = re.search(r"Today is .{0,45}", str(llm))
+            alll += lat; m = re.search(r"clock shows .{0,75}", str(llm))
             print(f"\n== {tid} {run['name']} | cost {ex and ex.get('total_cost')}c dur {ex and ex.get('conversation_duration')}s | reply ms {lat} | {m.group(0) if m else 'no date seen'}")
             for t in tools: print("  ", t[0], t[1], t[2][:260])
     if alll: print(f"\nreply time over {len(alll)} turns: median {statistics.median(alll):.0f} ms, worst {max(alll)} ms")
