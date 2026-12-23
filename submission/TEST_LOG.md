@@ -46,10 +46,17 @@ Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a mi
 | 15 | Doubted a valid date because the Hindi word kal can mean yesterday or tomorrow | For an accident, kal always means yesterday |
 | 20 | Hindi 1987 was heard as '1970. 87', so verification failed | Longer pause before it answers in Hindi, and a rule for split years |
 
+## Calls I made in my own voice
+
+| Call | Result | What happened | Execution ID |
+|---|---|---|---|
+| Suresh files a claim, switching between English and Hindi | **PASS** | Heard the date late and asked again. Read everything back, did not file on 'hello', filed after a clear Hindi yes with 22 December and collision, and read out the claim number | `1ea222a2-0ca8-4c41-b95a-ec2503f9de2b` |
+| My friend is hurt | **PASS** | Gave 112 and called transfer at once. A browser call cannot ring a phone, so I made that reply clearer afterwards | `beb55c20-1c89-4f40-82b4-d8297098eb5b` |
+
 ## Not proven yet
 
 - The final prompt across all 19 scenarios in one run. Each pass is that scenario's latest run, and most came just before the last small fixes. I stopped there to save call credit.
 - A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.
-- Loud roadside noise and strong accents. The test voice is clean and synthetic.
+- Loud roadside noise and a wide range of accents. The 19 tests use a clean synthetic voice, and I made two calls myself.
 - A forced provider outage. Backups are configured but I have not triggered them.
 - Test 17, a slow tool: the filler line played on every tool call, but the class API always answered in under a second.

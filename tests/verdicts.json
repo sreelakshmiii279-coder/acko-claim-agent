@@ -167,7 +167,7 @@
  "limits": [
   "The final prompt across all 19 scenarios in one run. Each pass is that scenario's latest run, and most came just before the last small fixes. I stopped there to save call credit.",
   "A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.",
-  "Loud roadside noise and strong accents. The test voice is clean and synthetic.",
+  "Loud roadside noise and a wide range of accents. The 19 tests use a clean synthetic voice, and I made two calls myself.",
   "A forced provider outage. Backups are configured but I have not triggered them.",
   "Test 17, a slow tool: the filler line played on every tool call, but the class API always answered in under a second."
  ]
