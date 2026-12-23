@@ -1,13 +1,16 @@
 """Print tool calls (with parameters and results) and reply times for finished runs, from Bolna's own logs.
 Usage: python tests/analyse.py [test ids]   Reads private/runs/*.json and .env"""
-import json, pathlib, re, statistics, sys, urllib.request
+import json, pathlib, re, statistics, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 R = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R/"scripts")); sys.stdout.reconfigure(encoding="utf8")
 from deploy import load_env
-KEY = load_env()["BOLNA_API_KEY"]
+ENV = load_env(); KEYS = [ENV[k] for k in ("BOLNA_API_KEY", "BOLNA_API_KEY_OLD") if ENV.get(k)]
 def get(p):
-    q = urllib.request.Request("https://api.bolna.ai"+p, headers={"Authorization": "Bearer "+KEY, "User-Agent": "claim-agent-tests"})
-    return json.loads(urllib.request.urlopen(q, timeout=40).read())
+    for key in KEYS:  # runs may belong to the current account or the earlier one
+        q = urllib.request.Request("https://api.bolna.ai"+p, headers={"Authorization": "Bearer "+key, "User-Agent": "claim-agent-tests"})
+        try: return json.loads(urllib.request.urlopen(q, timeout=40).read())
+        except urllib.error.HTTPError as e: err = e
+    raise err
 def load(tid):
     run = json.loads((R/f"private/runs/{tid}.json").read_text(encoding="utf8"))
     if not run.get("id"): return tid, run, None, [], [], None

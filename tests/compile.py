@@ -49,7 +49,7 @@ out = {
 n, p = len(tests), sum(t["result"] == "PASS" for t in tests)
 md = [
     "# Test log", "",
-    f"**{p} of {n} pass.** 23 December 2026. Each row is the latest run of that scenario; the prompt was fixed between runs, as listed below. Agent `c3e50dac-c853-4402-bd8f-6a1521556aae`.", "",
+    f"**{p} of {n} pass.** 23 December 2026. Each row is the latest run of that scenario; the prompt was fixed between runs, as listed below. Agent `4be2d1ef-f42a-44a9-bdb9-0b6cc586fc59`.", "",
     "Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](caller)). "
     "I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](EVAL_SET.md). "
     "Look up any call in Bolna Call History by its execution ID.", "",

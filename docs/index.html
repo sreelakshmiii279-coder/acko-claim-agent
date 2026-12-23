@@ -30,7 +30,7 @@ const btn=document.getElementById("btn"),st=document.getElementById("status"),lo
 const say=t=>st.textContent=t; let live=false;
 const errs={microphone_denied:"The microphone is blocked. Allow it in your browser's site settings, then start again.",at_capacity:"All lines are busy. Please try again in a minute.",connect_failed:"The call could not connect. Check your network and try again."};
 if(!window.BolnaWebCall){btn.disabled=true;say("The call software did not load. Refresh the page to try again.");}
-else{const call=new BolnaWebCall({publicKey:"pk_6dc0b4d0d3d9597bf297dfc1ab8da669",agentId:"c3e50dac-c853-4402-bd8f-6a1521556aae",transcript:"final",userData:{timezone:"Asia/Kolkata"}});
+else{const call=new BolnaWebCall({publicKey:"pk_b50dc2f6f8459e27f0df6851f705a24f",agentId:"4be2d1ef-f42a-44a9-bdb9-0b6cc586fc59",transcript:"final",userData:{timezone:"Asia/Kolkata"}});
 const idle=()=>{live=false;btn.disabled=false;btn.className="";btn.textContent="Start the call"};
 call.on("call-start",()=>{live=true;btn.disabled=false;btn.className="live";btn.textContent="End the call";say("Connected. Asha is speaking.")});
 call.on("call-end",()=>{idle();say("Call ended. You can start another one.")});
