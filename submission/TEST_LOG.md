@@ -52,6 +52,7 @@ Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a mi
 |---|---|---|---|
 | Suresh files a claim, switching between English and Hindi | **PASS** | Heard the date late and asked again. Read everything back, did not file on 'hello', filed after a clear Hindi yes with 22 December and collision, and read out the claim number | `1ea222a2-0ca8-4c41-b95a-ec2503f9de2b` |
 | My friend is hurt | **PASS** | Gave 112 and called transfer at once. A browser call cannot ring a phone, so I made that reply clearer afterwards | `beb55c20-1c89-4f40-82b4-d8297098eb5b` |
+| Suresh files a claim in English and Hindi, recorded for the demo video | **PASS, but slow twice** | Filed after a clear yes with 22 December and collision (CLM-5265). Two replies took 4.9 s and 3.9 s, slower than any scripted test. Most of that, 4.2 s and 2.8 s, was speech recognition deciding I had finished. I ended the call as the claim number was being read out | `a1c841da-c157-4bdc-9d41-f3e7e35755de` |
 
 ## Not proven yet
 
