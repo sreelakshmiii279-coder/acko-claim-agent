@@ -10,7 +10,7 @@ const VO={en:{m:'en-IN-PrabhatNeural',f:'en-IN-NeerjaNeural'},hi:{m:'hi-IN-Madhu
 function audio(text,lang,v){const f=crypto.createHash('md5').update(lang+v+text).digest('hex')+'.mp3',p=path.join(tts,f);
   if(!fs.existsSync(p))execFileSync('python',['-m','edge_tts','-v',VO[lang][v],'-t',text,'--write-media',p],{stdio:'pipe'}); return '/tts/'+f;}
 const srv=http.createServer(async(q,r)=>{const u=new URL(q.url,'http://x'); try{
-  if(u.pathname==='/session'){const a=await fetch('https://api.bolna.ai/web-call/session',{method:'POST',headers:{Authorization:'Bearer '+env.BOLNA_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({agent_id:u.searchParams.get('bad')?env.BOLNA_AGENT_ID_BADKEY:env.BOLNA_AGENT_ID})});
+  if(u.pathname==='/session'){const a=await fetch('https://api.bolna.ai/web-call/session',{method:'POST',headers:{Authorization:'Bearer '+env.BOLNA_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({agent_id:u.searchParams.get('bad')?env.BOLNA_AGENT_ID_BADKEY:env.BOLNA_AGENT_ID,...(process.env.NO_TZ?{}:{user_data:{timezone:'Asia/Kolkata'}})})});
     r.writeHead(a.status,{'Content-Type':'application/json'}); return r.end(await a.text());}
   const f=u.pathname==='/sdk.js'?path.join(priv,'sdk.js'):u.pathname.startsWith('/tts/')?path.join(tts,path.basename(u.pathname)):path.join(here,'page.html');
   r.writeHead(200,{'Content-Type':f.endsWith('js')?'text/javascript':f.endsWith('mp3')?'audio/mpeg':'text/html'}); r.end(fs.readFileSync(f));}catch(e){r.writeHead(500);r.end(String(e))}});
