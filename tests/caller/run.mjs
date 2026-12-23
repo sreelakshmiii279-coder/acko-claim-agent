@@ -4,7 +4,7 @@ import fs from 'node:fs'; import http from 'node:http'; import path from 'node:p
 import {execFileSync} from 'node:child_process'; import {fileURLToPath} from 'node:url'; import puppeteer from 'puppeteer-core';
 const here=path.dirname(fileURLToPath(import.meta.url)), root=path.resolve(here,'../..'), priv=path.join(root,'private');
 const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(l=>l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1)]));
-const {auto,tests}=JSON.parse(fs.readFileSync(path.join(root,'tests/scenarios.json'),'utf8'));
+const {auto,tests}=JSON.parse(fs.readFileSync(path.join(root,process.env.SCENARIOS||'tests/scenarios.json'),'utf8'));
 const runs=path.join(priv,'runs'), tts=path.join(priv,'tts'); fs.mkdirSync(runs,{recursive:true}); fs.mkdirSync(tts,{recursive:true});
 const VO={en:{m:'en-IN-PrabhatNeural',f:'en-IN-NeerjaNeural'},hi:{m:'hi-IN-MadhurNeural',f:'hi-IN-SwaraNeural'}};
 function audio(text,lang,v){const f=crypto.createHash('md5').update(lang+v+text).digest('hex')+'.mp3',p=path.join(tts,f);
