@@ -2,7 +2,7 @@
 
 **19 of 19 pass.** 23 December 2026. Each row is the latest run of that scenario; the prompt was fixed between runs, as listed below. Agent `4be2d1ef-f42a-44a9-bdb9-0b6cc586fc59`.
 
-Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](../tests/caller)). I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](../tests/EVAL_SET.md). Look up a call in Bolna Call History by its execution ID. Tests 5, 13 and 15 ran on the current Bolna account; the others ran on my first account, which ran out of trial credit. The agent settings are identical in both.
+Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](../tests/caller)). I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](EVAL_SET.md). Look up a call in Bolna Call History by its execution ID. Tests 5, 13 and 15 ran on the current Bolna account; the others ran on my first account, which ran out of trial credit. The agent settings are identical in both.
 
 Reply time over 78 turns: **median 1294 ms, worst 2680 ms**. Cost: **$0.065 a minute**, $0.104 for an average call of 1.61 minutes.
 

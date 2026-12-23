@@ -57,5 +57,6 @@ Sources: FY26 net claims ₹1,270.7 crore, [Inc42](https://inc42.com/?p=557645).
 
 - [Prompt](prompt.md) and the [Hindi addition](prompt_hindi_addition.md)
 - [Tool JSON](tools), four files. Keys are placeholders, filled in from a private file
+- [Eval set](EVAL_SET.md), the list of test cases
 - [Test log](TEST_LOG.md)
 - [This note as a PDF](one-pager.pdf)
