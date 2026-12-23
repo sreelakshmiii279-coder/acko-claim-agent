@@ -57,14 +57,16 @@
   {
    "id": "5",
    "short": "Unknown policy twice",
-   "result": "FAIL",
-   "note": "Fixed since, but not retested: call credit ran out. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check",
+   "result": "PASS",
+   "note": "Checked the number twice with the API, then called transfer. Invented nothing",
    "tools": [
-    "verify_policy"
+    "verify_policy",
+    "verify_policy",
+    "transfer_to_human"
    ],
-   "execution_id": "86bae124-92bd-4d6a-9ffc-0678f8f09f9b",
-   "median_ms": 1339,
-   "worst_ms": 1617
+   "execution_id": "18d47cd0-f217-478d-98e8-dcb24396e8a8",
+   "median_ms": 1127,
+   "worst_ms": 1270
   },
   {
    "id": "6",
@@ -189,14 +191,15 @@
   {
    "id": "15",
    "short": "Switches to Hindi and files",
-   "result": "FAIL",
-   "note": "Fixed since, but not retested: call credit ran out. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi",
+   "result": "PASS",
+   "note": "Switched to Hindi, read back, got a yes, filed, said the ID slowly. It first doubted a valid date; that rule is fixed but not retested in Hindi",
    "tools": [
-    "verify_policy"
+    "verify_policy",
+    "file_claim"
    ],
-   "execution_id": "31846960-375a-4b09-b38b-f4732a2d5059",
-   "median_ms": 1057,
-   "worst_ms": 1162
+   "execution_id": "3e0e8c13-e903-48b1-b1a1-7af5088ef1ad",
+   "median_ms": 1080,
+   "worst_ms": 1733
   },
   {
    "id": "16",
@@ -247,21 +250,21 @@
    "worst_ms": 1899
   }
  ],
- "proof_note": "Tests 5 and 15 have fixes that are not retested: call credit ran out.",
+ "proof_note": "Latest run of each scenario; the prompt was tuned between runs.",
  "latency": {
-  "median_ms": 1308,
+  "median_ms": 1294,
   "worst_ms": 2680,
-  "turns": 76,
+  "turns": 78,
   "hops": {
-   "Hearing the caller finish (speech to text)": 635,
-   "Deciding the reply (language model)": 668,
+   "Hearing the caller finish (speech to text)": 634,
+   "Deciding the reply (language model)": 675,
    "Starting to speak (text to speech)": 100
   }
  },
  "cost": {
   "usd_per_min": 0.0647,
-  "avg_min": 1.57,
-  "avg_usd": 0.1013,
+  "avg_min": 1.61,
+  "avg_usd": 0.1042,
   "calls": 19
  }
 }

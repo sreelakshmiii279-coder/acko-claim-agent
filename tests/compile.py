@@ -52,7 +52,7 @@ md = [
     f"**{p} of {n} pass.** 23 December 2026. Each row is the latest run of that scenario; the prompt was fixed between runs, as listed below. Agent `4be2d1ef-f42a-44a9-bdb9-0b6cc586fc59`.", "",
     "Each row is a real Bolna web call. The caller is a script using a synthetic voice (see [caller/](caller)). "
     "I checked the transcript and the tool calls in Bolna's log against [EVAL_SET.md](EVAL_SET.md). "
-    "Look up any call in Bolna Call History by its execution ID.", "",
+    "Look up a call in Bolna Call History by its execution ID. Tests 5 and 15 ran on the current Bolna account; the others ran on my first account, which ran out of trial credit. The agent settings are identical in both.", "",
     f"Reply time over {len(lat)} turns: **median {out['latency']['median_ms']} ms, worst {out['latency']['worst_ms']} ms**. "
     f"Cost: **${out['cost']['usd_per_min']:.3f} a minute**, ${out['cost']['avg_usd']:.3f} for an average call of {out['cost']['avg_min']} minutes.", "",
     "| # | Scenario | Result | Tool calls in the log | What happened | Median / worst reply | Execution ID |",

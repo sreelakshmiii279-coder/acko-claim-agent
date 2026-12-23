@@ -22,8 +22,8 @@
   },
   "5": {
    "short": "Unknown policy twice",
-   "result": "FAIL",
-   "note": "Fixed since, but not retested: call credit ran out. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check"
+   "result": "PASS",
+   "note": "Checked the number twice with the API, then called transfer. Invented nothing"
   },
   "6": {
    "short": "Lapsed policy",
@@ -72,8 +72,8 @@
   },
   "15": {
    "short": "Switches to Hindi and files",
-   "result": "FAIL",
-   "note": "Fixed since, but not retested: call credit ran out. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi"
+   "result": "PASS",
+   "note": "Switched to Hindi, read back, got a yes, filed, said the ID slowly. It first doubted a valid date; that rule is fixed but not retested in Hindi"
   },
   "16": {
    "short": "Claim system refuses the key",
@@ -96,7 +96,7 @@
    "note": "Verified and read the claim in Hindi: surveyor, time window and RC copy all correct"
   }
  },
- "proof_note": "Tests 5 and 15 have fixes that are not retested: call credit ran out.",
+ "proof_note": "Latest run of each scenario; the prompt was tuned between runs.",
  "fixes": [
   {
    "test": "2",
@@ -144,13 +144,23 @@
    "fix": "After what happened, only the safety question is left"
   },
   {
+   "test": "5",
+   "bug": "After an unknown policy, asked for the date of birth or letters again instead of rechecking",
+   "fix": "Its next action must be the check, with the details it already has"
+  },
+  {
+   "test": "15",
+   "bug": "Doubted a valid date because the Hindi word kal can mean yesterday or tomorrow",
+   "fix": "For an accident, kal always means yesterday"
+  },
+  {
    "test": "20",
    "bug": "Hindi 1987 was heard as '1970. 87', so verification failed",
    "fix": "Longer pause before it answers in Hindi, and a rule for split years"
   }
  ],
  "limits": [
-  "The final prompt across all 19 scenarios. My call credit ran out after the last fixes, so tests 5 and 15 were not rerun and most passes come from the version just before the final one.",
+  "The final prompt across all 19 scenarios in one run. Each pass is that scenario's latest run, and most came just before the last small fixes. I stopped there to save call credit.",
   "A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.",
   "Loud roadside noise and strong accents. The test voice is clean and synthetic.",
   "A forced provider outage. Backups are configured but I have not triggered them.",
