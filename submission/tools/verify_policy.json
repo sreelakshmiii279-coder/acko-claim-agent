@@ -1,0 +1,36 @@
+{
+  "name": "verify_policy",
+  "description": "Use this first, as soon as the caller has told you their policy number and date of birth. It verifies the holder and returns the policy status and any open claim. If verified is false, ask for the date of birth again; share nothing before verified is true. After two failed checks in the call, do not call it again; transfer to a human.",
+  "pre_call_message": {
+    "en": "Thank you. One moment while I find your policy.",
+    "hi": "धन्यवाद। एक पल दीजिए, मैं आपकी पॉलिसी देख रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "policy_number": {
+        "type": "string",
+        "description": "Policy number in the format POL-100102. If the caller says only the digits, send the digits."
+      },
+      "dob": {
+        "type": "string",
+        "description": "Holder's date of birth in YYYY-MM-DD format, for example 1987-09-03."
+      }
+    },
+    "required": [
+      "policy_number",
+      "dob"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "policy_number": "%(policy_number)s",
+      "dob": "%(dob)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/policies",
+    "api_token": "Bearer ${CLAIM_API_TOKEN}",
+    "headers": {}
+  }
+}

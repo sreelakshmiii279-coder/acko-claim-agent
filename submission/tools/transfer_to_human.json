@@ -1,0 +1,31 @@
+{
+  "name": "transfer_to_human",
+  "description": "Transfer the call to a human colleague. Use at once when: anyone is hurt; the caller disputes a decision or complains about a past claim; two identity checks have failed; the caller asks for a human or accepts your offer of one.",
+  "pre_call_message": {
+    "en": "I am connecting you to a colleague now. Please stay on the line.",
+    "hi": "मैं आपको अभी एक सहकर्मी से जोड़ रही हूँ। कृपया लाइन पर बने रहिए।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": {
+        "type": "string",
+        "description": "unique call id"
+      }
+    },
+    "required": [
+      "call_sid"
+    ]
+  },
+  "key": "transfer_call",
+  "value": {
+    "method": "GET",
+    "param": {
+      "call_transfer_number": "${TRANSFER_NUMBER}",
+      "call_sid": "%(call_sid)s"
+    },
+    "url": null,
+    "api_token": null,
+    "headers": {}
+  }
+}

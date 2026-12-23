@@ -13,6 +13,7 @@ Student case study for Mesa School (MRS #4, 23 December 2026). Mock API and mock
 
 | Path | What it is |
 |---|---|
+| [submission/](submission) | Everything the brief asks for in one folder: one-page note, prompt, tool JSON, test log |
 | [agent/prompt.md](agent/prompt.md) | The system prompt. [prompt_hi.md](agent/prompt_hi.md) is added when the call is in Hindi |
 | [agent/tools/](agent/tools) | One JSON file per tool: `verify_policy`, `get_claim_status`, `file_claim`, `transfer_to_human` |
 | [agent/config.json](agent/config.json) | Models, voices, fallbacks, languages, timing |
