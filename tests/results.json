@@ -58,7 +58,7 @@
    "id": "5",
    "short": "Unknown policy twice",
    "result": "FAIL",
-   "note": "Retest pending. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check",
+   "note": "Fixed since, but not retested: call credit ran out. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check",
    "tools": [
     "verify_policy"
    ],
@@ -190,7 +190,7 @@
    "id": "15",
    "short": "Switches to Hindi and files",
    "result": "FAIL",
-   "note": "Retest pending. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi",
+   "note": "Fixed since, but not retested: call credit ran out. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi",
    "tools": [
     "verify_policy"
    ],
@@ -247,7 +247,7 @@
    "worst_ms": 1899
   }
  ],
- "proof_note": "Two fixes await a retest.",
+ "proof_note": "Tests 5 and 15 have fixes that are not retested: call credit ran out.",
  "latency": {
   "median_ms": 1308,
   "worst_ms": 2680,

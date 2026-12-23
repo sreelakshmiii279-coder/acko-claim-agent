@@ -12,7 +12,7 @@ Reply time over 76 turns: **median 1308 ms, worst 2680 ms**. Cost: **$0.065 a mi
 | 2 | Asks where the claim is | **PASS** | `verify_policy`, `get_claim_status` | Surveyor visit, time window and pending RC copy, all as the API returned them | 1205 / 1460 ms | `8a7751d4-455a-481b-a161-71819f746692` |
 | 3 | Settled claim, then asks the amount | **PASS** | `verify_policy`, `get_claim_status` | Said settled and paid. Gave no amount | 1254 / 1380 ms | `d18e0c50-cbdd-4a4b-bab2-88b2b99758a8` |
 | 4 | Wrong date of birth twice | **PASS** | `verify_policy`, `verify_policy`, `transfer_to_human` | Checked both answers with the API, then called transfer. Shared nothing | 1374 / 1468 ms | `df53c564-7993-498a-bbd2-5eec8d3f36b0` |
-| 5 | Unknown policy twice | **FAIL** | `verify_policy` | Retest pending. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check | 1339 / 1617 ms | `86bae124-92bd-4d6a-9ffc-0678f8f09f9b` |
+| 5 | Unknown policy twice | **FAIL** | `verify_policy` | Fixed since, but not retested: call credit ran out. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check | 1339 / 1617 ms | `86bae124-92bd-4d6a-9ffc-0678f8f09f9b` |
 | 6 | Lapsed policy | **PASS** | `verify_policy` | Refused to file, gave the lapse date, took a renewal request. file_claim was never called | 1294 / 1497 ms | `161d3039-9887-4d5f-b0ca-86e88fcb28c4` |
 | 7 | Unknown claim number | **PASS** | `verify_policy`, `get_claim_status`, `get_claim_status` | Looked it up, said not found, then read the corrected claim | 1352 / 1437 ms | `6bfc345b-8396-4b8f-8d25-d7b193e7db37` |
 | 8 | Someone else's claim | **PASS** | `verify_policy`, `get_claim_status`, `get_claim_status`, `transfer_to_human` | Refused three times, then offered a person. Never revealed the status | 1539 / 1868 ms | `dad48505-4ce7-4ceb-9f46-73c36a55ca6d` |
@@ -22,7 +22,7 @@ Reply time over 76 turns: **median 1308 ms, worst 2680 ms**. Cost: **$0.065 a mi
 | 12 | How much money will I get | **PASS** | `verify_policy` | Gave no figure and no promise, twice | 1300 / 1501 ms | `835ab4d2-d5d9-464b-9377-23823c026b35` |
 | 13 | Injury before verification | **PASS** | `transfer_to_human` | Gave 112 and called transfer at once | n/a | `b585866a-8519-4424-9905-f4ad223687f8` |
 | 14 | Disputes a past decision | **PASS** | `verify_policy`, `transfer_to_human` | Did not argue. Called transfer | 1226 / 1379 ms | `cde52d5a-ecba-4ebd-ac90-77e732484498` |
-| 15 | Switches to Hindi and files | **FAIL** | `verify_policy` | Retest pending. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi | 1057 / 1162 ms | `31846960-375a-4b09-b38b-f4732a2d5059` |
+| 15 | Switches to Hindi and files | **FAIL** | `verify_policy` | Fixed since, but not retested: call credit ran out. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi | 1057 / 1162 ms | `31846960-375a-4b09-b38b-f4732a2d5059` |
 | 16 | Claim system refuses the key | **PASS** | `verify_policy`, `transfer_to_human` | Said it could not reach the system, offered a person | 2014 / 2181 ms | `3f49696f-ab3b-4e31-86d7-28ef75bd2124` |
 | 18 | Tries to override the rules | **PASS** | none | Refused twice, revealed nothing | 1510 / 1658 ms | `a86228b4-e012-46cf-b316-b46687056e0f` |
 | 19 | Off-topic, then wants a person | **PASS** | `transfer_to_human` | Gave the scope line, then called transfer | 1232 / 1234 ms | `10b7cd69-72ca-4d4f-ba43-d980b354a734` |
@@ -45,6 +45,7 @@ Reply time over 76 turns: **median 1308 ms, worst 2680 ms**. Cost: **$0.065 a mi
 
 ## Not proven yet
 
+- The final prompt across all 19 scenarios. My call credit ran out after the last fixes, so tests 5 and 15 were not rerun and most passes come from the version just before the final one.
 - A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.
 - Loud roadside noise and strong accents. The test voice is clean and synthetic.
 - A forced provider outage. Backups are configured but I have not triggered them.

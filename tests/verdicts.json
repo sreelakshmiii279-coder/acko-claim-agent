@@ -23,7 +23,7 @@
   "5": {
    "short": "Unknown policy twice",
    "result": "FAIL",
-   "note": "Retest pending. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check"
+   "note": "Fixed since, but not retested: call credit ran out. It said the policy was not found and invented nothing, but asked for the date of birth again and the test ended before the second check"
   },
   "6": {
    "short": "Lapsed policy",
@@ -73,7 +73,7 @@
   "15": {
    "short": "Switches to Hindi and files",
    "result": "FAIL",
-   "note": "Retest pending. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi"
+   "note": "Fixed since, but not retested: call credit ran out. It switched to Hindi and collected the claim, but asked a needless question about damage and the call ended before filing. An earlier run did file correctly in Hindi"
   },
   "16": {
    "short": "Claim system refuses the key",
@@ -96,7 +96,7 @@
    "note": "Verified and read the claim in Hindi: surveyor, time window and RC copy all correct"
   }
  },
- "proof_note": "Two fixes await a retest.",
+ "proof_note": "Tests 5 and 15 have fixes that are not retested: call credit ran out.",
  "fixes": [
   {
    "test": "2",
@@ -150,6 +150,7 @@
   }
  ],
  "limits": [
+  "The final prompt across all 19 scenarios. My call credit ran out after the last fixes, so tests 5 and 15 were not rerun and most passes come from the version just before the final one.",
   "A real transfer. In a browser call Bolna blocks it because there is no phone leg. The log shows the right tool called at the right time, which is what these tests check.",
   "Loud roadside noise and strong accents. The test voice is clean and synthetic.",
   "A forced provider outage. Backups are configured but I have not triggered them.",
